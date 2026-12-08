@@ -59,7 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: gentoo/stage3:latest@sha256:249a0bdf2864e99957855ef84d96671bfc66dcc30de0f338164bff7a86a2ad52
+      image: gentoo/stage3:latest@sha256:652d7bca24e97cbf5172a4ee18d9fddd8be147d19244f9ae126cf37472ec6afd
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
