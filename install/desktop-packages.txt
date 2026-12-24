@@ -10,7 +10,7 @@ x11-misc/i3lock        # the lock item in the power menu
 x11-misc/xss-lock      # locks the screen when logind asks
 x11-misc/polybar       # the bar
 x11-misc/picom         # translucency and rounded corners, no GPU needed
-x11-terms/alacritty    # terminal
+gui-terms/alacritty    # terminal
 x11-misc/rofi          # app launcher on alt-/
 media-gfx/feh          # wallpaper
 media-libs/fontconfig  # fc-list, fc-cache: the bar registers its own cap font
