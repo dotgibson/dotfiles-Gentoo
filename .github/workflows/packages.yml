@@ -26,6 +26,7 @@ on:
       - 'install/packages.txt'
       - 'install/desktop-packages.txt'
       - 'gentoo/package.accept_keywords'
+      - 'gentoo/package.use.desktop'
       - 'scripts/check-packages.sh'
       # bootstrap.sh carries two atom lists — guru_install (checks 5-6) and the
       # opt-in extras_install (check 7). A phantom atom added to either is exactly
@@ -40,6 +41,7 @@ on:
       - 'install/packages.txt'
       - 'install/desktop-packages.txt'
       - 'gentoo/package.accept_keywords'
+      - 'gentoo/package.use.desktop'
       - 'scripts/check-packages.sh'
       - 'bootstrap.sh'
       # The workflow itself, same as in pull_request above — without it a
@@ -157,11 +159,12 @@ jobs:
           # is tolerant by sitting in an `if` condition, which errexit exempts.
           set -euo pipefail
           arch="$(portageq envvar ARCH)"
-          mkdir -p /etc/portage/package.accept_keywords /etc/portage/package.license /etc/portage/repos.conf
+          mkdir -p /etc/portage/package.accept_keywords /etc/portage/package.license /etc/portage/package.use /etc/portage/repos.conf
           sed "s/__ARCH__/$arch/g" gentoo/package.accept_keywords \
             >/etc/portage/package.accept_keywords/90-dotfiles-Gentoo
           sed "s/__ARCH__/$arch/g" gentoo/package.license \
             >/etc/portage/package.license/90-dotfiles-Gentoo
+          cp gentoo/package.use.desktop /etc/portage/package.use/90-dotfiles-Gentoo
           # The GURU tarball is on disk but unknown to Portage without this; without
           # it app-arch/ouch would resolve as "no ebuilds", which is a fixture bug
           # reported as a packaging bug.

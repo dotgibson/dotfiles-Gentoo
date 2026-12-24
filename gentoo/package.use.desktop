@@ -1,0 +1,26 @@
+# gentoo/package.use.desktop — USE flags the desktop (`./bootstrap.sh --desktop`) needs.
+#
+# Installed to /etc/portage/package.use/90-dotfiles-Gentoo by bootstrap_desktop, unless
+# --no-portage-config is given. The default profile builds these without X, and Portage
+# then refuses the whole set. A desktop profile already has most of them.
+
+# What the set needs to resolve at all.
+x11-misc/rofi          X
+media-libs/libglvnd    X
+x11-libs/cairo         X
+x11-libs/libxkbcommon  X
+x11-libs/pango         X
+media-libs/freetype    harfbuzz
+
+# xrdp starts Xorg itself, so no seat manager is needed. The flag is on by default and
+# would pull elogind into sys-auth/pambase; a systemd profile masks it anyway.
+x11-base/xorg-server   xorg -elogind
+
+# These build without the flag, but the desktop's config relies on it.
+x11-misc/polybar       i3wm ipc pulseaudio
+x11-misc/picom         dbus opengl
+x11-apps/mesa-progs    X
+
+# Pulled in by polybar's pulseaudio.
+media-libs/libpulse         X
+media-plugins/alsa-plugins  pulseaudio

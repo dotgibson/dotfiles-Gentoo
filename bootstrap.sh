@@ -85,6 +85,8 @@ Gentoo notes:
     package.license/90-dotfiles-Gentoo. Without them a stable profile cannot
     install ~a quarter of this stack at all. Preview with --dry-run; the sources
     are gentoo/package.accept_keywords and gentoo/package.license.
+    --desktop adds a third, package.use/90-dotfiles-Gentoo, from
+    gentoo/package.use.desktop.
   • MAKEOPTS is set for the run when your make.conf does not set it — Portage
     otherwise compiles single-threaded, which on a source-based distro is the
     difference between minutes and hours.
@@ -1281,6 +1283,12 @@ bootstrap_desktop() {
   if ((USER_MODE)); then
     blib_note_fail "desktop: --user installs nothing system-wide, so no desktop packages — re-run without it"
     return 0
+  fi
+  # Before the emerge: without these flags Portage refuses the whole set.
+  if ((PORTAGE_CONFIG)); then
+    _portage_conf_install "$DOTFILES/gentoo/package.use.desktop" package.use
+  else
+    blib_say "--no-portage-config: not installing gentoo/package.use.desktop (atoms that need those USE flags will be skipped)"
   fi
   emerge_install "${pkgs[@]}"
   blib_build_xrdp

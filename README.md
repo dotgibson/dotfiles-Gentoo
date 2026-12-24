@@ -226,8 +226,10 @@ prompt — comes from vendored Core; this repo owns the Gentoo specifics:
   `/etc/portage/*/90-dotfiles-Gentoo` (skip with `--no-portage-config`). Without
   them a stable profile cannot install `zoxide`, `duf` or anything from GURU
 - `gentoo/mise-tools.toml` — the `--user` tool manifest (mise, prebuilt binaries)
+- `gentoo/package.use.desktop` — USE flags the desktop needs; `--desktop` installs it to
+  `/etc/portage/package.use/90-dotfiles-Gentoo`
 - `gentoo/package.use.example` — USE-flag overrides to review and copy by hand
-  (USE is a per-machine choice; bootstrap never sets it)
+  (USE is a per-machine choice; bootstrap sets only the desktop's, above)
 - `core/` — vendored from `dotfiles-core` (read-only here; edit upstream)
 
 The things that actually bite on Gentoo — cutting build time (binhost +
