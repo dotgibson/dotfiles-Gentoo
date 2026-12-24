@@ -24,6 +24,7 @@ on:
   pull_request:
     paths:
       - 'install/packages.txt'
+      - 'install/desktop-packages.txt'
       - 'gentoo/package.accept_keywords'
       - 'scripts/check-packages.sh'
       # bootstrap.sh carries two atom lists — guru_install (checks 5-6) and the
@@ -37,6 +38,7 @@ on:
     branches: [main]
     paths:
       - 'install/packages.txt'
+      - 'install/desktop-packages.txt'
       - 'gentoo/package.accept_keywords'
       - 'scripts/check-packages.sh'
       - 'bootstrap.sh'
@@ -172,7 +174,7 @@ jobs:
           # `sed 's/[[:space:]]//g'`, NOT `tr -d '[:space:]'` — tr has no concept of
           # lines and eats the newlines too, collapsing the whole file into one
           # 40-atom-long string that Portage rejects as a single invalid atom.
-          mapfile -t atoms < <(sed 's/#.*//; s/[[:space:]]//g' install/packages.txt | grep .)
+          mapfile -t atoms < <(sed 's/#.*//; s/[[:space:]]//g' install/packages.txt install/desktop-packages.txt | grep .)
           mapfile -t -O "${#atoms[@]}" atoms < <(
             grep -oE '^[[:space:]]*(guru_)?extras_install[[:space:]]+[a-z0-9-]+/[a-zA-Z0-9._-]+' bootstrap.sh \
               | awk '{print $2}'
