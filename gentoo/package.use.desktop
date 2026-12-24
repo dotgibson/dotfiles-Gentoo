@@ -24,3 +24,8 @@ x11-apps/mesa-progs    X
 # Pulled in by polybar's pulseaudio.
 media-libs/libpulse         X
 media-plugins/alsa-plugins  pulseaudio
+
+# The menu bar at the top edge. Its libraries refuse to build with neither X nor wayland.
+xfce-base/libxfce4ui         X
+xfce-base/libxfce4windowing  X
+xfce-base/xfce4-panel        X -dbusmenu

@@ -12,6 +12,8 @@ x11-misc/polybar       # the bar
 x11-misc/picom         # translucency and rounded corners, no GPU needed
 gui-terms/alacritty    # terminal
 x11-misc/rofi          # app launcher on alt-/
+xfce-base/xfce4-panel  # the menu bar that appears at the top edge
+x11-misc/xdotool       # shows and hides it with the pointer
 media-gfx/feh          # wallpaper
 media-libs/fontconfig  # fc-list, fc-cache: the bar registers its own cap font
 x11-apps/xrdb          # DPI setting
