@@ -135,6 +135,7 @@ end of the run rather than scrolling past mid-`emerge`.
 | `--links-only`        | re-link configs without touching Portage (needs no privileges)                                                                              |
 | `--strict`            | exit non-zero if any best-effort step failed — see the note under the table                                                                 |
 | `--no-portage-config` | leave `/etc/portage` alone (keyword/licence-masked atoms are then skipped)                                                                  |
+| `--desktop`           | also emerge the i3 desktop, reached over RDP (xrdp is built from source)                                                                    |
 | `--no-extras`         | skip the five opt-in tools — `ast-grep`, `jnv`, `watchexec` (cargo builds), `ouch` (`app-arch/ouch`, GURU) and `jj` (`dev-vcs/jj`, emerged) |
 | `--user`              | install everything into `$HOME` — no `emerge`, no `/etc/portage`, no privileges                                                             |
 | `--only zsh,nvim`     | wire ONLY these Core module groups                                                                                                          |
@@ -225,8 +226,10 @@ prompt — comes from vendored Core; this repo owns the Gentoo specifics:
   `/etc/portage/*/90-dotfiles-Gentoo` (skip with `--no-portage-config`). Without
   them a stable profile cannot install `zoxide`, `duf` or anything from GURU
 - `gentoo/mise-tools.toml` — the `--user` tool manifest (mise, prebuilt binaries)
+- `gentoo/package.use.desktop` — USE flags the desktop needs; `--desktop` installs it to
+  `/etc/portage/package.use/90-dotfiles-Gentoo`
 - `gentoo/package.use.example` — USE-flag overrides to review and copy by hand
-  (USE is a per-machine choice; bootstrap never sets it)
+  (USE is a per-machine choice; bootstrap sets only the desktop's, above)
 - `core/` — vendored from `dotfiles-core` (read-only here; edit upstream)
 
 The things that actually bite on Gentoo — cutting build time (binhost +
