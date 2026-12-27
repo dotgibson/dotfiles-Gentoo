@@ -15,6 +15,7 @@ x11-misc/rofi          # app launcher on alt-/
 xfce-base/xfce4-panel  # the menu bar that appears at the top edge
 x11-misc/xdotool       # shows and hides it with the pointer
 media-gfx/feh          # wallpaper
+x11-themes/gentoo10-backgrounds # the picture it shows: Gentoo has no default, this is its 10-year set
 media-libs/fontconfig  # fc-list, fc-cache: the bar registers its own cap font
 x11-apps/xrdb          # DPI setting
 x11-apps/xsetroot      # solid background
