@@ -1,0 +1,34 @@
+# os/gentoo.systemd.capabilities — the declaration for a Gentoo box booted with systemd.
+# ──────────────────────────────────────────────────────────────────────────────
+# IDENTICAL to os/gentoo.capabilities except the scheduler. A declaration is data and
+# cannot probe, so bootstrap.sh :: bootstrap_wire_pre_loader picks: it links this one when
+# /run/systemd/system exists. The reasoning for every other key lives in the OpenRC file.
+# Edit BOTH; test/check-flavors.sh fails when anything but the scheduler differs.
+# Validate with:  core/scripts/check-capabilities.sh os/gentoo.systemd.capabilities
+#
+# A `#` INSIDE A VALUE IS NOT A COMMENT — the reader keeps it. Notes go above.
+
+# ── package-manager verbs ──
+PKG_REFRESH=sudo emerge --sync
+PKG_UPGRADE=sudo emerge -auvDN @world
+PKG_INSTALL=sudo emerge
+PKG_REMOVE=sudo emerge --depclean
+PKG_SEARCH=emerge -s
+PKG_OWNS=equery belongs
+PKG_COUNT_PENDING=gentoo-pkg-pending
+
+# ── what --packages must not nag about ──
+PKG_UNLISTED_TOOLS=emerge equery gentoo-pkg-pending
+
+# ── scheduler: THE ONE DIFFERENCE ──
+# A user timer runs the daily job. Gentoo installs no cron by default, so the cron
+# declaration would schedule nothing here.
+SCHEDULER=systemd
+SCHEDULER_UNIT_DIR=~/.config/systemd/user
+
+# ── how `up` applies and counts ──
+PKG_UPGRADE_PRE=sudo emerge --sync
+PKG_COUNT_EXIT_TRUSTED=1
+
+# ── optional tools ──
+TOOLS_OPTIN=lnav hyperfine watchexec shellcheck shfmt ouch git-absorb jnv gping jj ast-grep

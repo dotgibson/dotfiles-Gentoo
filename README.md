@@ -222,6 +222,8 @@ prompt — comes from vendored Core; this repo owns the Gentoo specifics:
 - `bootstrap.sh` — `emerge` provision + Core/OS symlink wiring (idempotent)
 - `install/packages.txt` — Portage atoms (modern CLI stack)
 - `os/gentoo.zsh` — clipboard + package-manager aliases → `~/.config/zsh/80-os.zsh`
+- `os/gentoo.capabilities` (OpenRC, cron) or `os/gentoo.systemd.capabilities` (systemd, user
+  timer) — what Core needs to know about this box → `~/.config/zsh/os.capabilities`
 - `gentoo/package.accept_keywords`, `gentoo/package.license` — **installed** to
   `/etc/portage/*/90-dotfiles-Gentoo` (skip with `--no-portage-config`). Without
   them a stable profile cannot install `zoxide`, `duf` or anything from GURU
@@ -280,7 +282,9 @@ two lists at once, every `# bin:` and `# min:` contract actually parsing, every 
 line going through `__ARCH__`. That sounds redundant next to `packages-check` and is not:
 `packages-check` exits 0 without a tree, and the `packages` workflow that does have one is
 path-filtered, so a PR touching only `bootstrap.sh`'s atom lists got no manifest signal at
-all. It runs on every PR in seconds on a plain runner.
+all. It runs on every PR in seconds on a plain runner. It also runs `test/check-flavors.sh`:
+the OpenRC and systemd declarations differ only in the scheduler, and `bootstrap.sh` links
+the one that matches how the box booted.
 
 `packages-check` and `assert-provisioned` ask the same question from opposite sides
 of a bootstrap — *could this install?* against a Portage tree, and *did it?* against

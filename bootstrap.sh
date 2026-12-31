@@ -190,6 +190,11 @@ bootstrap_guard() {
 IS_WSL=0
 if blib_is_wsl; then IS_WSL=1; fi
 
+# Which init this box BOOTED with, not which one is installed: Gentoo has both, and only a
+# running systemd has user timers. The override is test/check-flavors.sh's seam.
+IS_SYSTEMD=0
+if [[ -d "${BOOTSTRAP_SYSTEMD_MARKER:-/run/systemd/system}" ]]; then IS_SYSTEMD=1; fi
+
 # ── emerge options: quiet builds, skip already-installed (idempotent re-runs),
 # and pull binary packages IF a binhost is configured (huge time-saver). ────────
 EMERGE_OPTS=(--quiet-build=y --noreplace)
@@ -1357,6 +1362,11 @@ bootstrap_provision() {
 # shellcheck disable=SC2329
 bootstrap_wire_pre_loader() {
   blib_link "$DOTFILES/scripts/pkg-pending.sh" "$HOME/.local/bin/gentoo-pkg-pending"
+  # blib_link_os_layer has just linked the OpenRC declaration, which schedules the daily job
+  # with cron. A systemd box has timers instead, so relink the declaration that asks for one.
+  if ((IS_SYSTEMD)); then
+    blib_link "$DOTFILES/os/gentoo.systemd.capabilities" "$CONFIG/zsh/os.capabilities"
+  fi
   if ((USER_MODE)); then
     blib_say "user mode: not touching the login shell (chsh needs /etc/shells, which is root-only) — the ~/.bash_profile handoff does this instead"
   fi
