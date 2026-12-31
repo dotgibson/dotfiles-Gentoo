@@ -25,6 +25,9 @@ What belongs **here** is only the OS-native layer: the `emerge` package list (at
 ## Where things are
 
 - `os/gentoo.zsh` — clipboard + package-manager aliases for Gentoo
+- `os/gentoo.capabilities`, `os/gentoo.systemd.capabilities` — the OpenRC and systemd
+  declarations; `bootstrap.sh` links the one matching the running init, and
+  `test/check-flavors.sh` holds them to one difference, the scheduler
 - `os/gentoo.conf`, `os/gentoo.gitconfig` — tmux + git OS overlays
 - `install/packages.txt` — Gentoo atoms
 - `gentoo/` — Gentoo-specific extras (USE flags, etc.)

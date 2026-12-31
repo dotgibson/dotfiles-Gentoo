@@ -136,8 +136,9 @@ assert-provisioned: ## After a real bootstrap: assert every packages.txt atom pu
 # scripts/check-packages.sh is the better check and exits 0 without a tree; packages.yml
 # runs the tree-dependent half properly but is path-filtered. Between them sits a gap
 # that every PR passes through — see test/check-manifests.sh's header.
-test: ## Run the repo's own suite (test/) — the tree-independent manifest invariants
+test: ## Run the repo's own suite (test/) — manifest invariants + the OpenRC/systemd declarations
 	@./test/check-manifests.sh
+	@./test/check-flavors.sh
 
 dry-run: ## Preview a full bootstrap without changing anything
 	@./bootstrap.sh --dry-run

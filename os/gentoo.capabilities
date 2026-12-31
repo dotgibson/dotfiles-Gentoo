@@ -51,8 +51,10 @@ PKG_COUNT_PENDING=gentoo-pkg-pending
 PKG_UNLISTED_TOOLS=emerge equery gentoo-pkg-pending
 
 # ── scheduler (required) ──────────────────────────────────────────────────────
-# OpenRC, not systemd: this box has `crontab` and no systemctl. Core's 55-maint.zsh
-# has had a live cron arm all along; `cron` became expressible in the schema in #665.
+# This file is the OpenRC declaration, where cron runs the daily job. A box booted with
+# systemd gets os/gentoo.systemd.capabilities instead: same file but for the scheduler,
+# relinked by bootstrap.sh, because systemd has timers of its own and needs no cron. Edit BOTH;
+# test/check-flavors.sh fails when anything but the scheduler differs.
 SCHEDULER=cron
 # NO SCHEDULER_UNIT_DIR: cron's entry lives in the user's crontab, not a file of its
 # own. The validator rejects one here rather than letting it read as configured.
