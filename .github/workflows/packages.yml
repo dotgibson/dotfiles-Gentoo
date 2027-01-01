@@ -116,7 +116,7 @@ jobs:
       # Only Portage's own resolver can answer that, so ask it. `emerge -p` resolves
       # the full graph and downloads nothing. It found a SECOND live instance of the
       # same class on its very first run: every app-editors/neovim 0.12.x needs
-      # >=dev-lua/luv-1.52.1, which is ~arch on every arch, so the repo's neovim
+      # >=dev-lua/luv-1.52.1, which was ~arch on every arch then, so the repo's neovim
       # keyword line had never been enough on its own. Checks 3 and 8 both passed on
       # it the whole time, because both are questions about neovim.
       #

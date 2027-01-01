@@ -11,25 +11,29 @@
 #
 # WHY THIS IS NOT OPTIONAL. On a stable profile, several tools in this stack have
 # NO stable-keyworded version in ::gentoo at all, so `emerge` refuses them outright
-# and `core doctor` reports a permanent ✗. Verified on 23.0/desktop, re-checked
-# 2026-09-29 against packages.gentoo.org:
+# and `core doctor` reports a permanent ✗. Re-checked 2027-01-01 against the tree:
 #
-#     app-shells/zoxide     6 ebuilds, 0 with a stable amd64 keyword
 #     sys-fs/duf            2 ebuilds, 0 with a stable amd64 keyword
-#     dev-util/difftastic   3 ebuilds, 0 with a stable amd64 keyword
+#     dev-util/difftastic   4 ebuilds, 0 with a stable amd64 keyword
 #     dev-python/jc         2 ebuilds, 0 with a stable amd64 keyword
+#
+# app-shells/zoxide is the odd one: 0.11.0 is stable on amd64 but only ~arm64, so its
+# line is kept for arm64 boxes. scripts/check-packages.sh checks amd64 and warns that it
+# can be dropped; drop it once an arm64 keyword goes stable too.
 #
 # dev-util/shellcheck used to be listed here too and is gone on purpose — see
 # the shellcheck note at the bottom before adding it back.
 #
-# THERE ARE NOW TWO KINDS OF LINE HERE, and the difference matters when you read a
+# TWO KINDS OF LINE CAN APPEAR HERE, and the difference matters when you read a
 # line and ask whether it is still needed:
 #
 #   unreachable — no stable ebuild exists, so the atom cannot install at all. The
-#                 four above, plus dev-vcs/jj and every GURU atom.
+#                 three above, plus dev-vcs/jj and every GURU atom.
 #   below-floor — the atom installs fine on stable, but the stable version is under
 #                 a minimum Core requires. Version-restricted (`>=atom-x.y.z`) so
-#                 that older versions keep tracking stable. One today: neovim.
+#                 that older versions keep tracking stable. None today: neovim and
+#                 its dev-lua/luv dependency were the two until both went stable
+#                 (neovim 0.12.6, luv 1.52.1.0).
 #
 # Everything in the GURU overlay is testing-keyworded by convention, which is the
 # other ten. Shipping this list commented out — as this file did — meant a fresh
@@ -45,54 +49,14 @@
 # ──────────────────────────────────────────────────────────────────────────────
 
 # ── ::gentoo, but testing-only ────────────────────────────────────────────────
-# No stable keyword exists for these; without the line they cannot install at all.
+# Without the line these cannot install at all on a stable profile (zoxide: arm64 only).
 app-shells/zoxide ~__ARCH__
 sys-fs/duf ~__ARCH__
 # jc (dotgibson/dotfiles-core#1208): KEYWORDS="~amd64 ~arm64 ~ppc64" on both
-# ebuilds (1.25.7, 1.26.0). Unlike luv below, its dependencies are NOT the problem —
+# ebuilds (1.27.0, 1.27.1). Its dependencies are not a problem:
 # dev-python/{pygments,ruamel-yaml,xmltodict} are all stable — so this one line is
 # the whole fix. It carries ~arm64 too, so unlike jj it is reachable on arm64.
 dev-python/jc ~__ARCH__
-
-# ── ::gentoo stable, but BELOW a floor Core requires ──────────────────────────
-# NOT a reachability line: app-editors/neovim installs perfectly well on a stable
-# profile. It installs the WRONG THING. The stable head is 0.11.7 and Core's
-# nvim-treesitter is pinned to `main`, which hard-requires 0.12 — so without this
-# line a stable box emerges 0.11.7, reports success, and Core's nvim config does not
-# load. "Resolves" and "usable" are different questions; this file only ever
-# answered the first one until now.
-#
-# Version-restricted on purpose. A bare `app-editors/neovim ~__ARCH__` would work,
-# but it unmasks 0.11.x testing releases too, and it reads as an unreachable-atom
-# line — which check 4 would then report as dead weight ("has gone stable, drop
-# it") about the one line here that must NOT be dropped. The `>=` form states the
-# floor, and check 8 matches it against `# min:0.12.0` in install/packages.txt.
->=app-editors/neovim-0.12.0 ~__ARCH__
-
-# ── the DEPENDENCY of a below-floor atom, which is a third kind of line ────────
-# Unmasking an atom does not unmask what it needs, and nothing in this file said so
-# until issue #133. EVERY app-editors/neovim 0.12.x in ::gentoo requires
-# >=dev-lua/luv-1.52.1, and the only luv at that version (1.52.1.0) is ~arch on every
-# arch in the tree — so the neovim line above, on its own, has NEVER been enough. A
-# fresh stable box read it, selected neovim 0.12.3, and failed on luv.
-#
-# Every per-atom check in scripts/check-packages.sh passed on this the whole time,
-# and could not have done otherwise: check 3 asks whether NEOVIM is keyworded and
-# check 8 asks whether the keyword line reaches the `# min:` floor. Both are about
-# neovim. Neither can see one level down. It took Portage's own resolver
-# (the `emerge -p` step in .github/workflows/packages.yml) to find it — which is the
-# argument for keeping that step and promoting it to fatal.
-#
-# Version-restricted for the same reason neovim's line is: the older luv ebuilds are
-# stable and should keep tracking stable.
-#
-# NB maintainer-needed as of 2026-09-27 (metadata.xml carries no <maintainer>) —
-# the same hedge as lnav and w3m in install/packages.txt, since orphaning is what
-# precedes a treeclean, and here it sits one level under the editor. Availability is
-# unchanged: 1.52.1.0 is still ~arch and the newest stable is 1.50.0.1. A watch
-# item, not a break. core/PORTING-MATRIX.md footnote 33 wants the same hedge — fix
-# it in dotfiles-core, not in the vendored copy here.
->=dev-lua/luv-1.52.1 ~__ARCH__
 
 # ── ::gentoo dev/repo tooling, testing-only ───────────────────────────────────
 # NB there is NO dev-util/shellcheck line here, and adding one would be the bug
@@ -176,7 +140,7 @@ net-analyzer/gping ~__ARCH__
 #   safely means teaching bootstrap.sh to render an arch-conditional BLOCK — a
 #   feature, not four lines.
 #
-#   IT WOULD PLANT THE TRAP the neovim note above exists to prevent. A bare `**`
+#   IT WOULD PLANT A TRAP. A bare `**`
 #   line records no version operator, so check 4's _is_versioned_keyword guard does
 #   not cover it, and _ebuild_is_stable matches the bare `amd64` inside
 #   KEYWORDS="amd64 ~ppc64" — so scripts/check-packages.sh would report each new
