@@ -44,8 +44,8 @@
 #                    tree, not the overlay, so unlike 5-6 this one always runs.
 #   8. floors      — a `# min:X.Y.Z` in install/packages.txt is a CONTRACT: the tree
 #                    must be able to give you that version or newer. Reachable is
-#                    not the same as USABLE — app-editors/neovim resolves on stable
-#                    and installs 0.11.7, one minor under what Core's nvim config
+#                    not the same as USABLE — app-editors/neovim once resolved on
+#                    stable at 0.11.7, one minor under what Core's nvim config
 #                    needs, which checks 1-3 cannot see because the atom is stable.
 #                    Satisfied either by a stable ebuild at/above the floor, or by a
 #                    version-restricted keyword line (`>=atom-x.y.z ~arch`).
@@ -531,7 +531,7 @@ done
 
 # 8. Version floors. The question checks 1-3 cannot ask: not "can this install?"
 # but "can this install a version Core can actually use?". app-editors/neovim is
-# the case that motivated it — stable, reachable, and 0.11.7, one minor under what
+# the case that motivated it — it was stable, reachable, and 0.11.7, one minor under what
 # nvim-treesitter's `main` branch hard-requires. Every check above passed on it.
 if ((${#floors[@]})); then
   while IFS= read -r atom; do

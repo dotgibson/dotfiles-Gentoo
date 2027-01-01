@@ -4,19 +4,15 @@
 # cargo build here; ::gentoo packages it now and it is an atom below.
 #
 # Heads-up: several modern Rust CLIs are ~amd64 (testing-keyworded) on a stable
-# profile, and FOUR of them have NO stable ebuild at all: app-shells/zoxide,
-# sys-fs/duf, dev-util/difftastic and dev-python/jc. (Checked 2026-09-29 — this
+# profile, and THREE of them have NO stable ebuild at all: sys-fs/duf,
+# dev-util/difftastic and dev-python/jc. (Checked 2027-01-01 — this
 # count is what the next reader uses to judge whether a new atom needs a keyword
-# line, so re-check it rather than trusting it. It was four once before, until
-# dev-util/shellcheck was swapped for dev-util/shellcheck-bin, which is stable —
-# see that atom's note below — and went back to four when jc landed
-# (dotgibson/dotfiles-core#1208). It counts THIS list only: dev-vcs/jj has no
+# line, so re-check it rather than trusting it. app-shells/zoxide left it when 0.11.0
+# went stable on amd64; its line stays for arm64. It counts THIS list only: dev-vcs/jj has no
 # stable ebuild either, but bootstrap.sh's extras block emerges it, and
 # gentoo/package.accept_keywords counts it as "unreachable" alongside these
-# four.) A fifth
-# atom is keyworded for a different reason entirely: app-editors/neovim IS stable,
-# just below the version Core requires — see the `# min:` floors below.
-# bootstrap.sh installs gentoo/package.accept_keywords covering all five, so
+# three.)
+# bootstrap.sh installs gentoo/package.accept_keywords covering them, so
 # this list emerges cleanly on stable; --no-portage-config opts out, and
 # gentoo/package.use.example stays a review-and-copy template (USE is your call).
 # Building from source is slow — enable the binhost (--getbinpkg, see README).
@@ -39,7 +35,8 @@ app-shells/zsh
 app-misc/tmux
 
 # ── modern CLI core ───────────────────────────────────────────
-sys-apps/eza            # ls
+sys-apps/eza            # ls. NB maintainer-needed (checked 2027-01-01), so watch for a
+                        #   treeclean, as with lnav and w3m below
 sys-apps/bat            # cat
 sys-apps/fd             # bin:fd — find
 sys-apps/ripgrep        # bin:rg — grep
@@ -67,7 +64,7 @@ app-misc/yq-go          # bin:yq — mikefarah's GO yq (NOT app-misc/yq, which i
 #   net-analyzer/gping
 #   1password-cli is GURU-only BY CHOICE, not by availability: ::gentoo does
 #   carry 1Password's CLI, as app-admin/op-cli-bin — but at 2.23.0, ~arch only,
-#   far behind GURU's app-misc/1password-cli (2.39.0, 2026-10). Both are
+#   far behind GURU's app-misc/1password-cli (2.42.0, 2026-12). Both are
 #   proprietary + ~arch, so the main-tree atom buys nothing but age. Do not
 #   swap to it, and do not add it alongside: both ship the same `op` binary.
 # NOT emerged: mise (gentoo/mise-tools.toml) on the --user path, `go install
@@ -136,13 +133,12 @@ app-misc/yq-go          # bin:yq — mikefarah's GO yq (NOT app-misc/yq, which i
 # `# min:X.Y.Z` is a CONTRACT, not prose: scripts/check-packages.sh check 8 reads
 # these floors and fails if the tree cannot satisfy one (the same convention
 # dotfiles-Debian uses for its frozen-apt floors).
-app-editors/neovim      # bin:nvim min:0.12.0 — nvim-treesitter (main) hard-requires 0.12, and
-                        #   the newest STABLE ebuild is 0.11.7. Resolving is not the
-                        #   same as usable: without the >= line in
-                        #   gentoo/package.accept_keywords a stable profile emerges
-                        #   0.11.7 and Core's nvim config will not load
+app-editors/neovim      # bin:nvim min:0.12.0 — nvim-treesitter (main) hard-requires 0.12.
+                        #   0.12.6 is STABLE on amd64 and arm64, so this needs no
+                        #   keyword line. Keep the floor: check 8 fails if the newest
+                        #   stable ebuild ever drops back below it
 dev-util/tree-sitter-cli  # bin:tree-sitter min:0.26.1 — backs nvim-treesitter.
-                        #   ::gentoo has 0.26.12 STABLE on amd64, which clears the
+                        #   ::gentoo has 0.27.1 STABLE on amd64, which clears the
                         #   floor, so this needs no keyword line — and no cargo
                         #   build either: bootstrap.sh used to compile the crate on
                         #   every privileged run
@@ -151,8 +147,8 @@ net-misc/openssh        # bin:ssh — client + server (Gentoo ships one package)
 dev-vcs/git-absorb      # `git absorb` — auto-route staged hunks into earlier commits
 dev-util/github-cli     # bin:gh — GitHub CLI. Core already generates its completion
                         #   and the doctor reports it as wired (_CORE_DOCTOR_WIRED),
-                        #   but only once `gh` is on PATH. 2.100.0 is STABLE on amd64
-                        #   + arm64 (2.101/2.102 are ~arch), so no keyword line
+                        #   but only once `gh` is on PATH. 2.103.3 is STABLE on amd64
+                        #   + arm64, so no keyword line
 dev-util/difftastic     # bin:difft — syntactic diff (core-doctor's `difft` row)
 
 # ── dev / repo tooling the doctor reports on ──────────────────
@@ -240,7 +236,7 @@ net-misc/wget
 app-misc/jq
 dev-python/jc           # command output -> JSON (`dig example.com | jc --dig | jq`);
                         #   the parser half of jq. ~amd64 ~arm64 ~ppc64 with NO
-                        #   stable ebuild (1.25.7, 1.26.0), hence its line in
+                        #   stable ebuild (1.27.0, 1.27.1), hence its line in
                         #   gentoo/package.accept_keywords. It is dev-python/, NOT
                         #   app-misc/jc — that atom does not exist. distutils-r1, so
                         #   it builds for the profile's default PYTHON_TARGETS

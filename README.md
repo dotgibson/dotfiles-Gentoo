@@ -226,7 +226,7 @@ prompt — comes from vendored Core; this repo owns the Gentoo specifics:
   timer) — what Core needs to know about this box → `~/.config/zsh/os.capabilities`
 - `gentoo/package.accept_keywords`, `gentoo/package.license` — **installed** to
   `/etc/portage/*/90-dotfiles-Gentoo` (skip with `--no-portage-config`). Without
-  them a stable profile cannot install `zoxide`, `duf` or anything from GURU
+  them a stable profile cannot install `duf`, `jc` or anything from GURU
 - `gentoo/mise-tools.toml` — the `--user` tool manifest (mise, prebuilt binaries)
 - `gentoo/package.use.desktop` — USE flags the desktop needs; `--desktop` installs it to
   `/etc/portage/package.use/90-dotfiles-Gentoo`
